@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ========================
+   DESIGN TOKENS — luxury editorial dark
+   ======================== */
+
+:root {
+  /* Backgrounds — warm ink, not cold tech-black */
+  --ink-900: #0e0a09;
+  --ink-800: #171211;
+  --ink-700: #211a18;
+  --ink-600: #2c2421;
+
+  /* Cream / champagne — primary text on dark */
+  --cream-50: #fbf6f0;
+  --cream-100: #f4ece1;
+  --cream-200: #e8d4c4;
+  --cream-300: #d4b8a3;
+  --cream-400: #b89882;
+
+  /* Blush rose — boudoir accent */
+  --blush-300: #e3b8b3;
+  --blush-400: #d09995;
+  --blush-500: #b87671;
+
+  /* Sage / muted green — wedding accent */
+  --sage-300: #b6c2b1;
+  --sage-400: #8fa089;
+
+  /* Gold — finishing accent */
+  --gold-400: #c9a86a;
+  --gold-500: #b08e4d;
+}
+
+@theme {
+  --color-ink-900: #0e0a09;
+  --color-ink-800: #171211;
+  --color-ink-700: #211a18;
+  --color-ink-600: #2c2421;
+  --color-cream-50: #fbf6f0;
+  --color-cream-100: #f4ece1;
+  --color-cream-200: #e8d4c4;
+  --color-cream-300: #d4b8a3;
+  --color-cream-400: #b89882;
+  --color-blush-300: #e3b8b3;
+  --color-blush-400: #d09995;
+  --color-blush-500: #b87671;
+  --color-sage-300: #b6c2b1;
+  --color-sage-400: #8fa089;
+  --color-gold-400: #c9a86a;
+  --color-gold-500: #b08e4d;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Delius", "Caveat", cursive;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ========================
+   BASE
+   ======================== */
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--ink-800);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ink-800);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(208, 153, 149, 0.10), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(201, 168, 106, 0.06), transparent 70%);
+  background-attachment: fixed;
+  color: var(--cream-100);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--blush-400);
+  color: var(--ink-900);
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Subtle film-grain — luxury photography feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.78 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ========================
+   TYPOGRAPHY
+   ======================== */
+
+.font-serif { font-family: var(--font-serif); }
+.font-script { font-family: var(--font-script); }
+.font-sans { font-family: var(--font-sans); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream-400);
+  font-weight: 500;
+}
+
+/* ========================
+   BUTTONS
+   ======================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background-color: var(--cream-100);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.4, 0.25, 1);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--blush-300);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -12px rgba(208, 153, 149, 0.4);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background-color: transparent;
+  color: var(--cream-100);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1px solid var(--cream-300);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.4, 0.25, 1);
+  text-decoration: none;
+}
+
+.btn-ghost:hover {
+  background-color: var(--cream-100);
+  color: var(--ink-900);
+  border-color: var(--cream-100);
+}
+
+/* ========================
+   UTILITIES
+   ======================== */
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+.divider-thin {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--cream-400), transparent);
+  border: none;
+}
+
+.image-placeholder {
+  background:
+    linear-gradient(135deg, rgba(208,153,149,0.12), rgba(184,118,113,0.08)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(232,212,196,0.04),
+      rgba(232,212,196,0.04) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  border: 1px solid rgba(232,212,196,0.10);
+  position: relative;
+  overflow: hidden;
+}
+
+.image-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), transparent 60%);
+}
+
+/* ========================
+   MARQUEE
+   ======================== */
+
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  animation: marquee-scroll 80s linear infinite;
+  will-change: transform;
+}
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track { animation: none !important; }
+}
